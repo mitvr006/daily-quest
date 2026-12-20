@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061326">
+<meta name="description" content="Your 90-day Daily Quest training tracker">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Daily Quest</title>
+<style>
+:root{color-scheme:dark;--bg:#061326;--panel:#0b203c;--line:#14558a;--cyan:#35c8ff;--muted:#9bb8d3;--green:#45e0a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#12345a 0,#061326 55%);font:16px system-ui,Arial;color:#eef8ff;min-height:100vh}
+main{max-width:760px;margin:auto;padding:18px 15px 40px}.top{display:flex;align-items:center;gap:13px;margin:8px 0 18px}.logo{width:52px;height:52px;border:1px solid var(--cyan);border-radius:15px;display:grid;place-items:center;color:var(--cyan);font-size:27px;box-shadow:0 0 18px #168ed655}
+h1{font-size:25px;letter-spacing:1.5px;margin:0;color:var(--cyan)}.sub{font-size:12px;color:var(--muted)}
+.card{background:#0a1c34eF;border:1px solid var(--line);border-radius:17px;padding:16px;margin:13px 0;box-shadow:0 8px 28px #0004}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:10px}h2{font-size:17px;margin:0 0 12px;color:var(--cyan);letter-spacing:.5px}
+.pill{border:1px solid #2475aa;border-radius:20px;padding:5px 10px;color:#bdeaff;font-size:12px}
+.bar{height:11px;background:#18344f;border-radius:20px;overflow:hidden;margin:12px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,#168de2,#45d8ff);transition:width .2s}
+.stat{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #153654}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:#25c5ff}.task label{flex:1}.task small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+button{border:1px solid #278ac0;background:#0d3760;color:#eaf8ff;border-radius:11px;padding:11px 14px;font-weight:650;font-size:14px}button:active{transform:scale(.98)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.secondary{background:transparent;border-color:#31506d;color:#b9d0e4}.note{font-size:12px;color:var(--muted);line-height:1.5}.level{font-size:25px;color:#fff;font-weight:750}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#0b2948;border:1px solid #174c75;border-radius:13px;padding:12px}.mini b{display:block;color:var(--cyan);font-size:20px}.mini span{font-size:12px;color:var(--muted)}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid #234c70;border-radius:8px;text-align:center;padding:8px 2px;font-size:11px;color:var(--muted)}.day.done{background:#07543e;border-color:#28bd8b;color:white}
+footer{text-align:center;color:#7e9db8;font-size:11px;padding:15px}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="logo">⚡</div><div><h1>DAILY QUEST</h1><div class="sub">90-DAY PERSONAL TRAINING SYSTEM</div></div></div>
+ <section class="card">
+  <div class="heading"><h2>PLAYER STATUS</h2><span class="pill" id="dayLabel">DAY 1 / 90</span></div>
+  <div class="level" id="level">LEVEL 1 · ROOKIE</div>
+  <div class="stat"><span id="xpText">0 XP</span><span id="percent">0% complete</span></div>
+  <div class="bar"><div class="fill" id="progress"></div></div>
+  <div class="two"><div class="mini"><b id="doneCount">0/6</b><span>Today's quests</span></div><div class="mini"><b id="streak">0 days</b><span>Quest streak*</span></div></div>
+  <p class="note">*Streak counts consecutive calendar days with all daily quests checked on this device.</p>
+ </section>
+ <section class="card">
+  <div class="heading"><h2>TODAY'S QUESTS</h2><span class="pill" id="date"></span></div>
+  <div id="tasks"></div>
+  <div class="actions"><button id="finish">Complete today's quest</button><button class="secondary" id="reset">Reset today's checks</button></div>
+  <p class="note">Tick a task only after doing it. Rest days count as planned recovery—do not force a workout when tired or unwell.</p>
+ </section>
+ <section class="card">
+  <h2>WEEKLY QUEST MAP</h2>
+  <div class="days" id="week"></div>
+  <p class="note">Mon: Strength A · Tue: Speed skills · Wed: Recovery walk · Thu: Strength B · Fri: Coordination · Sat: Fun activity · Sun: Rest.</p>
+ </section>
+ <section class="card">
+  <h2>90-DAY LEVELS</h2>
+  <div class="task"><span>🟦</span><label>Level 1 · Foundation<small>Days 1–30: learn form and build a steady habit.</small></label></div>
+  <div class="task"><span>🟪</span><label>Level 2 · Progress<small>Days 31–60: gradual, comfortable improvement.</small></label></div>
+  <div class="task"><span>🟨</span><label>Level 3 · Consistency<small>Days 61–90: improve coordination and stamina safely.</small></label></div>
+ </section>
+ <section class="card">
+  <h2>QUEST RULES</h2>
+  <p class="note">Warm up before exercise, use controlled technique, take breaks, eat regular balanced meals, drink water through the day, and aim for 8–10 hours of sleep. Stop if you feel pain, dizzy, or unwell. This tracker is a habit tool, not a medical or fitness assessment.</p>
+  <div class="actions"><button class="secondary" id="install" hidden>Install app</button><button class="secondary" id="export">Export my progress</button></div>
+ </section>
+ <footer>TRAIN SMART · STAY CONSISTENT · LEVEL UP</footer>
+</main>
+<script>
+const tasks=[
+ ["Warm-up","5 minutes of easy movement"],
+ ["Strength / speed mission","Follow today's weekly plan at a comfortable level"],
+ ["Brain training","5 minutes of a puzzle, memory game, or mental maths"],
+ ["Cool-down","Gentle movement and relaxed breathing"],
+ ["Hydration check","Drink water regularly through the day"],
+ ["Sleep routine","Make time for 8–10 hours of sleep"]
+];
+const KEY="dailyQuestV1";
+let data=JSON.parse(localStorage.getItem(KEY)||'{"checks":{},"start":null,"completed":[]}');
+const today=()=>new Date().toLocaleDateString("en-CA");
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function dayNumber(){if(!data.start)return 1;let a=new Date(data.start+"T00:00:00"),b=new Date(today()+"T00:00:00");return Math.max(1,Math.min(90,Math.floor((b-a)/86400000)+1))}
+function checks(){return data.checks[today()]||[]}
+function render(){
+ document.getElementById("date").textContent=new Date().toLocaleDateString(undefined,{day:"numeric",month:"short"});
+ let n=dayNumber(),all=checks(),done=all.length;
+ document.getElementById("dayLabel").textContent=`DAY ${n} / 90`;
+ document.getElementById("doneCount").textContent=`${done}/6`;
+ document.getElementById("xpText").textContent=`${data.completed.length*50} XP`;
+ document.getElementById("percent").textContent=`${Math.round(data.completed.length/90*100)}% complete`;
+ document.getElementById("progress").style.width=(data.completed.length/90*100)+"%";
+ let lv=n<=30?"LEVEL 1 · ROOKIE":n<=60?"LEVEL 2 · BUILDER":"LEVEL 3 · CONSISTENT";
+ document.getElementById("level").textContent=lv;
+ let streak=0,d=new Date();while(data.completed.includes(d.toLocaleDateString("en-CA"))){streak++;d.setDate(d.getDate()-1)}
+ document.getElementById("streak").textContent=streak+" days";
+ document.getElementById("tasks").innerHTML=tasks.map((t,i)=>`<div class="task"><input type="checkbox" id="q${i}" ${all.includes(i)?"checked":""}><label for="q${i}">${t[0]}<small>${t[1]}</small></label></div>`).join("");
+ tasks.forEach((t,i)=>document.getElementById("q"+i).addEventListener("change",e=>{let a=checks().filter(x=>x!==i);if(e.target.checked)a.push(i);data.checks[today()]=a;save()}));
+ let w=document.getElementById("week");w.innerHTML="";let names=["M","T","W","T","F","S","S"];let now=new Date(),monday=new Date(now);monday.setDate(now.getDate()-((now.getDay()+6)%7));
+ for(let i=0;i<7;i++){let x=new Date(monday);x.setDate(monday.getDate()+i);let s=x.toLocaleDateString("en-CA");w.innerHTML+=`<div class="day ${data.completed.includes(s)?"done":""}">${names[i]}<br>${x.getDate()}</div>`}
+}
+document.getElementById("finish").onclick=()=>{if(checks().length!==tasks.length){alert("Complete the tasks you actually did first. No need to rush.");return}if(!data.start)data.start=today();if(!data.completed.includes(today()))data.completed.push(today());save();alert("Quest logged. Nice consistency!")}
+document.getElementById("reset").onclick=()=>{if(confirm("Clear today's checkmarks?")){delete data.checks[today()];save()}}
+document.getElementById("export").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="daily-quest-progress.json";a.click();URL.revokeObjectURL(a.href)}
+let installPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installPrompt=e;let b=document.getElementById("install");b.hidden=false;b.onclick=async()=>{installPrompt.prompt();await installPrompt.userChoice;b.hidden=true}});
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+render();
+</script>
+</body></html>
